@@ -1,10 +1,41 @@
 # Accessible card carousel
 
-A refactor of the original NSW Design System card slider. Users can browse up to
-10 news/event cards (4 visible on desktop), move through them with arrows and
-pagination dots, and open a card to read the full story in an accessible modal.
+An accessible, responsive news/events card carousel built on the
+[NSW Design System card carousel](https://designsystem.nsw.gov.au/components/card-carousel/index.html)
+component. Users browse up to 10 cards (4 visible on desktop), move through them
+with arrows and pagination, and open a card to read the full story in an
+accessible modal.
 
-## Running it
+## Starting point
+
+The starting point was the official **NSW Design System card carousel** demo.
+Its markup and `nsw-*` class conventions are kept intact — `nsw-carousel`,
+`nsw-carousel__list`, `nsw-carousel__item`, `nsw-card` and friends — so the
+component stays drop-in compatible with NSW Design System styling and feels
+familiar to anyone who works with the design system.
+
+What this refactor adds on top of the demo:
+
+- **Data-driven content** — cards come from `cards.json` via `fetch()` instead
+  of being hand-written into the HTML. Adding a card is a data change, not a
+  markup change.
+- **A detail view** — an accessible modal dialog for each card's full story
+  (the demo links straight out).
+- **Configuration over code** — cards per breakpoint and the data source are
+  set with `data-*` attributes on the section, not buried in JavaScript.
+- **Small, dependency-free modules** — `createCarousel` and `createModal` are
+  factory functions with state in closures, wired together by `main.js`;
+  no reliance on the design system's bundled script.
+
+## Live demo
+
+Hosted on **GitHub Pages**: <https://nasimuser01.github.io/accessible-card-carousel/>
+
+Deployment is a `git push` to `main` — GitHub Pages publishes automatically in
+about a minute. There is no build step, so the deployed artefact is exactly
+this source.
+
+## Running it locally
 
 Plain HTML, CSS and JavaScript — no build step. It loads its content with
 `fetch()`, so it needs to be served over HTTP rather than opened from disk
@@ -17,7 +48,6 @@ well if you prefer.
 ## Layout
 
 ```
-solution/
 ├── index.html              # markup + ARIA structure
 └── assets/
     ├── css/carousel.css     # styles, breakpoints, focus, reduced-motion
@@ -27,20 +57,6 @@ solution/
     │   └── main.js          # wires the two together
     └── data/cards.json      # the content (stands in for an API)
 ```
-
-The original is kept in `../original/index.html` for comparison.
-
-## What changed from the original
-
-- **Content is separate from code.** Cards come from `cards.json` via `fetch()`
-  instead of being hand-written into the HTML. Adding a card is a data change,
-  not a markup change.
-- **Behaviour is configured, not coded.** How many cards show per breakpoint and
-  where the data comes from are set with `data-*` attributes on the section.
-- **Two small modules** (`createCarousel`, `createModal`) plus a `main.js` that
-  connects them. Each is written as a factory function, keeps its state in a
-  closure, and can be reused on its own.
-- **Accessibility was rebuilt**.
 
 ## Accessibility
 
